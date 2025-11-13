@@ -1,0 +1,30 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+
+/* Custom additions for smoother UI */
+.card-fade {
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0,1fr));
+  gap: 1rem;
+}
+@media (min-width: 640px) {
+  .product-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (min-width: 1024px) {
+  .product-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
+}
+
+/* subtle image placeholder effect */
+img[loading="lazy"] {
+  will-change: opacity, transform;
+}
